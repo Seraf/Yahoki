@@ -149,23 +149,23 @@ body::before {
   background: linear-gradient(to top, rgba(10, 10, 10, 0.85) 0%, transparent 100%);
 }
 
-/* === LINK STYLES === */
-a {
+/* === LINK STYLES (prose content only) === */
+.prose a {
   color: var(--color-trail-red);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: color 0.2s ease;
 }
 
-a:hover {
+.prose a:hover {
   color: var(--color-indigo);
 }
 
-.dark a {
+.dark .prose a {
   color: var(--color-amber);
 }
 
-.dark a:hover {
+.dark .prose a:hover {
   color: var(--color-sunrise);
 }
 
