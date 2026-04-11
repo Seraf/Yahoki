@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — YAHOKI" description="Page non trouvée">
+  <section class="flex flex-col items-center justify-center min-h-[60vh] px-6 text-center">
+    <span class="kanji-logo text-8xl md:text-9xl text-pencil/30 dark:text-mist/20 mb-6">迷</span>
+    <h1 class="font-title text-4xl md:text-5xl text-ink dark:text-snow mb-4">Sentier perdu</h1>
+    <p class="font-body text-pencil dark:text-mist mb-8 max-w-md">
+      Cette page n'existe pas — ou le sentier a changé. Retrouvez votre chemin.
+    </p>
+    <a
+      href="/"
+      class="px-6 py-3 rounded-lg text-sm font-body font-semibold no-underline
+             bg-trail-red dark:bg-amber text-cream dark:text-void
+             hover:bg-indigo dark:hover:bg-sunrise transition-colors"
+    >
+      Retour à l'accueil
+    </a>
+  </section>
+</BaseLayout>

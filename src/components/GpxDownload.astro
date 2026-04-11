@@ -1,0 +1,32 @@
+---
+interface Props {
+  file: string;
+  region: string;
+}
+
+const { file, region } = Astro.props;
+---
+
+<a
+  href={`/gpx/${file}`}
+  download
+  class="flex items-center gap-4 px-5 py-4 rounded-xl no-underline
+         bg-parchment dark:bg-surface border-2 border-dashed border-pencil/20 dark:border-border-dark
+         hover:border-lichen dark:hover:border-amber
+         transition-all duration-300 group"
+>
+  <div class="w-10 h-10 rounded-lg bg-lichen/20 dark:bg-amber/20 flex items-center justify-center flex-shrink-0">
+    <svg class="w-5 h-5 text-lichen dark:text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="flex-1 min-w-0">
+    <div class="font-body text-sm font-semibold text-ink dark:text-snow group-hover:text-lichen dark:group-hover:text-amber transition-colors">
+      Trace GPX &mdash; {region}
+    </div>
+    <div class="text-xs text-pencil dark:text-mist mt-0.5 truncate">{file}</div>
+  </div>
+  <svg class="w-5 h-5 text-pencil dark:text-mist group-hover:text-lichen dark:group-hover:text-amber transition-all group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</a>

@@ -1,0 +1,101 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const navLinks = [
+  { href: '/', label: 'Accueil' },
+  { href: '/blog', label: 'Carnets' },
+  { href: '/about', label: 'Le Pourquoi' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 backdrop-blur-md bg-cream/80 dark:bg-void/80 border-b border-pencil/10 dark:border-border-dark transition-colors duration-300">
+  <nav class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="flex flex-col items-center no-underline group">
+      <span class="kanji-logo text-2xl md:text-3xl text-ink dark:text-snow leading-none transition-colors">
+        野歩記
+      </span>
+      <span class="font-title text-sm md:text-base text-ink dark:text-snow tracking-wide transition-colors">
+        YAHOKI
+      </span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-8">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'text-sm font-body no-underline transition-colors hover:text-trail-red dark:hover:text-amber',
+            currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
+              ? 'text-trail-red dark:text-amber font-semibold'
+              : 'text-pencil dark:text-mist',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="https://www.youtube.com/@yahokirando"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-sm font-body text-pencil dark:text-mist no-underline hover:text-trail-red dark:hover:text-amber transition-colors"
+        aria-label="YouTube"
+      >
+        YouTube
+      </a>
+      <ThemeToggle />
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <div class="flex md:hidden items-center gap-3">
+      <ThemeToggle />
+      <button
+        id="mobile-menu-btn"
+        class="text-ink dark:text-snow p-1"
+        aria-label="Menu"
+        type="button"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-pencil/10 dark:border-border-dark bg-cream/95 dark:bg-void/95 backdrop-blur-md">
+    <div class="px-6 py-4 flex flex-col gap-4">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'text-base font-body no-underline transition-colors',
+            currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
+              ? 'text-trail-red dark:text-amber font-semibold'
+              : 'text-ink dark:text-snow',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="https://www.youtube.com/@yahokirando"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-base font-body text-ink dark:text-snow no-underline hover:text-trail-red dark:hover:text-amber transition-colors"
+      >
+        YouTube
+      </a>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+    const menu = document.getElementById('mobile-menu');
+    menu?.classList.toggle('hidden');
+  });
+</script>

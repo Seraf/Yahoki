@@ -1,0 +1,36 @@
+---
+interface Props {
+  distance?: number;
+  elevation?: number;
+  duration?: string;
+}
+
+const { distance, elevation, duration } = Astro.props;
+---
+
+<div class="flex flex-wrap items-center gap-4 md:gap-6 px-4 py-3 rounded-lg bg-parchment dark:bg-surface border border-pencil/10 dark:border-border-dark font-mono text-sm transition-colors">
+  {distance && (
+    <div class="flex items-center gap-2">
+      <svg class="w-4 h-4 text-trail-red dark:text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="text-ink dark:text-snow font-semibold">{distance} km</span>
+    </div>
+  )}
+  {elevation && (
+    <div class="flex items-center gap-2">
+      <svg class="w-4 h-4 text-lichen dark:text-stone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M8 21l4-10 4 10M2 21l6-14 4 8M14 7l4 14h4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="text-ink dark:text-snow font-semibold">+{elevation}m D+</span>
+    </div>
+  )}
+  {duration && (
+    <div class="flex items-center gap-2">
+      <svg class="w-4 h-4 text-indigo dark:text-mist" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+      </svg>
+      <span class="text-ink dark:text-snow font-semibold">{duration}</span>
+    </div>
+  )}
+</div>

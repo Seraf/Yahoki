@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const latestPost = posts[0];
+const otherPosts = posts.slice(1);
+---
+
+<BaseLayout
+  title="YAHOKI 野歩記 — Chroniques des marches sauvages"
+  description="Carnet de bord de randonnée et d'aventures en famille. Bivouac, sentiers, nature sauvage."
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden">
+    <!-- CARNET hero (light) -->
+    <div class="dark:hidden py-20 md:py-32 text-center px-6">
+      <div class="max-w-3xl mx-auto">
+        <span class="kanji-logo text-6xl md:text-8xl text-ink block mb-4 leading-none">野歩記</span>
+        <h1 class="font-title text-4xl md:text-6xl text-ink mb-6">YAHOKI</h1>
+        <p class="font-body text-lg md:text-xl text-pencil max-w-xl mx-auto leading-relaxed">
+          Chroniques des marches sauvages — carnet de bord de randonnée et d'aventures en famille.
+        </p>
+        <div class="mt-8 w-24 h-px bg-trail-red mx-auto"></div>
+      </div>
+    </div>
+
+    <!-- KAZE hero (dark) -->
+    <div class="hidden dark:block relative py-32 md:py-44 text-center px-6 bg-gradient-to-b from-surface to-void">
+      <div class="max-w-3xl mx-auto relative z-10">
+        <span class="kanji-logo text-7xl md:text-9xl text-snow block mb-6 leading-none opacity-90">野歩記</span>
+        <h1 class="font-title text-3xl md:text-4xl text-snow/80 mb-6 tracking-widest uppercase">YAHOKI</h1>
+        <p class="font-body text-lg text-mist max-w-xl mx-auto">
+          Chroniques des marches sauvages
+        </p>
+        <div class="mt-8 w-16 h-0.5 bg-amber mx-auto"></div>
+      </div>
+      <!-- Decorative gradient orb -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-amber/5 blur-3xl pointer-events-none"></div>
+    </div>
+  </section>
+
+  <!-- Featured Post -->
+  {latestPost && (
+    <section class="max-w-5xl mx-auto px-6 mt-16">
+      <h2 class="font-title text-2xl md:text-3xl text-ink dark:text-snow mb-8">
+        Dernier carnet
+      </h2>
+      <a href={`/blog/${latestPost.id}`} class="block no-underline group">
+        <article class="post-card relative bg-cream dark:bg-surface rounded-xl overflow-hidden border border-pencil/10 dark:border-border-dark transition-all duration-300 hover:shadow-xl dark:hover:shadow-amber/5 md:grid md:grid-cols-2 md:gap-0">
+          <div class="h-64 md:h-80 overflow-hidden relative">
+            <div class="w-full h-full bg-parchment dark:bg-surface flex items-center justify-center">
+              <span class="kanji-logo text-6xl text-pencil/20 dark:text-mist/10">野</span>
+            </div>
+          </div>
+          <div class="p-6 md:p-10 flex flex-col justify-center">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs font-body text-pencil dark:text-mist">
+                {latestPost.data.pubDate.toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}
+              </span>
+              <span class="px-2 py-0.5 text-xs rounded-full bg-parchment dark:bg-void border border-pencil/10 dark:border-border-dark text-pencil dark:text-mist">
+                {latestPost.data.region}
+              </span>
+            </div>
+            <h3 class="font-title text-2xl md:text-3xl text-ink dark:text-snow mb-3 group-hover:text-trail-red dark:group-hover:text-amber transition-colors">
+              {latestPost.data.title}
+            </h3>
+            <p class="font-body text-pencil dark:text-mist line-clamp-3 mb-4">
+              {latestPost.data.description}
+            </p>
+            {(latestPost.data.distance || latestPost.data.elevation) && (
+              <div class="flex items-center gap-4 text-xs font-mono text-pencil dark:text-mist">
+                {latestPost.data.distance && <span>{latestPost.data.distance} km</span>}
+                {latestPost.data.elevation && <span>+{latestPost.data.elevation}m</span>}
+                {latestPost.data.duration && <span>{latestPost.data.duration}</span>}
+              </div>
+            )}
+          </div>
+        </article>
+      </a>
+    </section>
+  )}
+
+  <!-- Other Posts Grid -->
+  {otherPosts.length > 0 && (
+    <section class="max-w-5xl mx-auto px-6 mt-20">
+      <h2 class="font-title text-2xl md:text-3xl text-ink dark:text-snow mb-8">
+        Carnets précédents
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        {otherPosts.map((post) => (
+          <PostCard
+            title={post.data.title}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            region={post.data.region}
+            country={post.data.country}
+            distance={post.data.distance}
+            elevation={post.data.elevation}
+            slug={post.id}
+            heroImage={post.data.heroImage}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Hexatrek Teaser -->
+  <section class="max-w-3xl mx-auto px-6 mt-24 mb-16 text-center">
+    <div class="py-12 px-8 rounded-2xl bg-parchment/50 dark:bg-surface/50 border border-pencil/10 dark:border-border-dark">
+      <span class="text-3xl mb-4 block">
+        <span class="dark:hidden">&#9968;</span>
+        <span class="hidden dark:inline text-amber">&#9968;</span>
+      </span>
+      <h2 class="font-title text-xl md:text-2xl text-ink dark:text-snow mb-3">L'objectif : l'Hexatrek</h2>
+      <p class="font-body text-sm text-pencil dark:text-mist max-w-md mx-auto">
+        Traverser la France à pied en famille. Un projet au long cours, préparé étape par étape, carnet après carnet.
+      </p>
+      <a href="/about" class="inline-block mt-6 px-5 py-2.5 rounded-lg text-sm font-body font-semibold no-underline
+                bg-trail-red dark:bg-amber text-cream dark:text-void
+                hover:bg-indigo dark:hover:bg-sunrise transition-colors">
+        Découvrir le projet
+      </a>
+    </div>
+  </section>
+</BaseLayout>

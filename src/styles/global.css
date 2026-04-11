@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Sora:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* === CLASS-BASED DARK MODE === */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* === TAILWIND THEME === */
+@theme {
+  /* CARNET (light) colors */
+  --color-cream: #FAF6ED;
+  --color-parchment: #EDE6D6;
+  --color-ink: #3B2F2F;
+  --color-pencil: #8C8478;
+  --color-trail-red: #B5453A;
+  --color-indigo: #4A6670;
+  --color-lichen: #7A9E7E;
+
+  /* KAZE (dark) colors */
+  --color-void: #0A0A0A;
+  --color-surface: #151515;
+  --color-snow: #FAFAFA;
+  --color-mist: #9B9B9B;
+  --color-amber: #C8922A;
+  --color-sunrise: #E8713A;
+  --color-stone: #5B7A8A;
+  --color-border-dark: #2A2A2A;
+
+  /* Font families */
+  --font-caveat: 'Caveat', cursive;
+  --font-lora: 'Lora', serif;
+  --font-sora: 'Sora', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-zen: 'Zen Antique', serif;
+}
+
+/* === BASE STYLES === */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-lora);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.dark body {
+  background-color: var(--color-void);
+  color: var(--color-snow);
+  font-family: var(--font-inter);
+}
+
+/* === DUAL-MODE TYPOGRAPHY === */
+.font-title {
+  font-family: var(--font-caveat);
+  font-weight: 600;
+}
+
+.dark .font-title {
+  font-family: var(--font-sora);
+  font-weight: 600;
+}
+
+.font-body {
+  font-family: var(--font-lora);
+}
+
+.dark .font-body {
+  font-family: var(--font-inter);
+}
+
+/* === KANJI LOGO === */
+.kanji-logo {
+  font-family: var(--font-caveat);
+  font-weight: 700;
+}
+
+.dark .kanji-logo {
+  font-family: var(--font-zen);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+}
+
+/* === CARNET TEXTURE (light mode only) === */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.dark body::before {
+  opacity: 0;
+}
+
+/* === POST CARD EFFECTS (CARNET) === */
+.post-card {
+  transform: rotate(-0.5deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.post-card:nth-child(even) {
+  transform: rotate(0.7deg);
+}
+
+.post-card:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.dark .post-card,
+.dark .post-card:nth-child(even) {
+  transform: rotate(0deg);
+}
+
+.dark .post-card:hover {
+  transform: translateY(-4px);
+}
+
+/* === TORN EDGE EFFECT (CARNET) === */
+.torn-edge {
+  clip-path: polygon(
+    0% 0%, 2% 1%, 5% 0%, 8% 1.5%, 12% 0%, 15% 0.5%, 18% 1%, 22% 0%,
+    25% 1%, 28% 0.5%, 32% 1.5%, 35% 0%, 38% 1%, 42% 0%, 45% 0.5%,
+    48% 1.5%, 52% 0%, 55% 1%, 58% 0.5%, 62% 1%, 65% 0%, 68% 1.5%,
+    72% 0%, 75% 0.5%, 78% 1%, 82% 0%, 85% 1.5%, 88% 0.5%, 92% 1%,
+    95% 0%, 98% 0.5%, 100% 0%, 100% 100%, 98% 99%, 95% 100%, 92% 98.5%,
+    88% 100%, 85% 99.5%, 82% 99%, 78% 100%, 75% 99%, 72% 99.5%,
+    68% 98.5%, 65% 100%, 62% 99%, 58% 99.5%, 55% 99%, 52% 100%,
+    48% 98.5%, 45% 99.5%, 42% 100%, 38% 99%, 35% 100%, 32% 98.5%,
+    28% 99.5%, 25% 99%, 22% 100%, 18% 99%, 15% 99.5%, 12% 100%,
+    8% 98.5%, 5% 100%, 2% 99%, 0% 100%
+  );
+}
+
+.dark .torn-edge {
+  clip-path: none;
+}
+
+/* === GRADIENT SCRIM (KAZE) === */
+.scrim-bottom {
+  background: transparent;
+}
+
+.dark .scrim-bottom {
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.85) 0%, transparent 100%);
+}
+
+/* === LINK STYLES === */
+a {
+  color: var(--color-trail-red);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--color-indigo);
+}
+
+.dark a {
+  color: var(--color-amber);
+}
+
+.dark a:hover {
+  color: var(--color-sunrise);
+}
+
+/* === SELECTION === */
+::selection {
+  background-color: var(--color-trail-red);
+  color: var(--color-cream);
+}
+
+.dark ::selection {
+  background-color: var(--color-amber);
+  color: var(--color-void);
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-parchment);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-pencil);
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-border-dark);
+}
+
+/* === PROSE (article content) === */
+.prose {
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+.prose h2 {
+  font-family: var(--font-caveat);
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+}
+
+.dark .prose h2 {
+  font-family: var(--font-sora);
+  color: var(--color-snow);
+}
+
+.prose h3 {
+  font-family: var(--font-caveat);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.dark .prose h3 {
+  font-family: var(--font-sora);
+}
+
+.prose p {
+  margin-bottom: 1.25rem;
+}
+
+.prose img {
+  border-radius: 8px;
+  margin: 2rem 0;
+  width: 100%;
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--color-trail-red);
+  padding-left: 1.25rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: var(--color-pencil);
+}
+
+.dark .prose blockquote {
+  border-left-color: var(--color-amber);
+  color: var(--color-mist);
+}
+
+/* === VIEW TRANSITIONS === */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}

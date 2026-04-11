@@ -1,0 +1,79 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  region: string;
+  country: string;
+  distance?: number;
+  elevation?: number;
+  slug: string;
+  heroImage?: string;
+}
+
+const { title, description, pubDate, region, country, distance, elevation, slug, heroImage } = Astro.props;
+
+const formattedDate = pubDate.toLocaleDateString('fr-FR', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+
+const countryLabel = country === 'suisse' ? 'Suisse' : 'France';
+---
+
+<a href={`/blog/${slug}`} class="block no-underline group">
+  <!-- CARNET style (light mode) -->
+  <article class="post-card relative bg-cream dark:bg-surface rounded-lg overflow-hidden border border-pencil/10 dark:border-border-dark dark:rounded-xl transition-all duration-300 hover:shadow-lg dark:hover:shadow-amber/5">
+    <!-- Image -->
+    {heroImage ? (
+      <div class="relative h-48 md:h-56 overflow-hidden">
+        <!-- Light: photo "taped" in -->
+        <div class="absolute inset-0 dark:hidden">
+          <div class="m-3 h-[calc(100%-1.5rem)] rounded shadow-md overflow-hidden rotate-[-1deg] group-hover:rotate-0 transition-transform duration-300">
+            <img src={heroImage} alt={title} class="w-full h-full object-cover" loading="lazy" />
+          </div>
+        </div>
+        <!-- Dark: full-bleed photo with scrim -->
+        <div class="absolute inset-0 hidden dark:block">
+          <img src={heroImage} alt={title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-surface/90 via-surface/30 to-transparent"></div>
+        </div>
+      </div>
+    ) : (
+      <div class="h-48 md:h-56 bg-parchment dark:bg-surface flex items-center justify-center">
+        <span class="kanji-logo text-4xl text-pencil/30 dark:text-mist/20">野歩記</span>
+      </div>
+    )}
+
+    <!-- Content -->
+    <div class="p-5">
+      <!-- Date & Region tag -->
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs font-body text-pencil dark:text-mist">{formattedDate}</span>
+        <span class="px-2 py-0.5 text-xs rounded-full bg-parchment dark:bg-void border border-pencil/10 dark:border-border-dark text-pencil dark:text-mist font-body">
+          {region}
+        </span>
+      </div>
+
+      <!-- Title -->
+      <h3 class="font-title text-xl md:text-2xl text-ink dark:text-snow mb-2 group-hover:text-trail-red dark:group-hover:text-amber transition-colors leading-snug">
+        {title}
+      </h3>
+
+      <!-- Description -->
+      <p class="text-sm font-body text-pencil dark:text-mist line-clamp-2 mb-4">
+        {description}
+      </p>
+
+      <!-- Stats mini -->
+      {(distance || elevation) && (
+        <div class="flex items-center gap-4 text-xs font-mono text-pencil dark:text-mist">
+          {distance && <span>{distance} km</span>}
+          {elevation && <span>+{elevation}m</span>}
+          <span>{countryLabel}</span>
+        </div>
+      )}
+    </div>
+  </article>
+</a>

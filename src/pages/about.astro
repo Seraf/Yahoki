@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Le Pourquoi — YAHOKI 野歩記"
+  description="L'histoire derrière YAHOKI : trois kanji, une famille, et l'objectif de traverser la France à pied."
+>
+  <!-- Kanji Section -->
+  <section class="py-20 md:py-32">
+    <div class="max-w-4xl mx-auto px-6">
+      <!-- The three kanji -->
+      <div class="grid grid-cols-3 gap-8 md:gap-16 mb-20">
+        <div class="text-center">
+          <span class="kanji-logo text-6xl md:text-8xl lg:text-9xl text-ink dark:text-snow block mb-4">野</span>
+          <span class="font-body text-sm md:text-base text-trail-red dark:text-amber font-semibold block">ya</span>
+          <span class="font-body text-xs md:text-sm text-pencil dark:text-mist block mt-1">sauvage</span>
+        </div>
+        <div class="text-center">
+          <span class="kanji-logo text-6xl md:text-8xl lg:text-9xl text-ink dark:text-snow block mb-4">歩</span>
+          <span class="font-body text-sm md:text-base text-trail-red dark:text-amber font-semibold block">ho</span>
+          <span class="font-body text-xs md:text-sm text-pencil dark:text-mist block mt-1">marche</span>
+        </div>
+        <div class="text-center">
+          <span class="kanji-logo text-6xl md:text-8xl lg:text-9xl text-ink dark:text-snow block mb-4">記</span>
+          <span class="font-body text-sm md:text-base text-trail-red dark:text-amber font-semibold block">ki</span>
+          <span class="font-body text-xs md:text-sm text-pencil dark:text-mist block mt-1">chronique</span>
+        </div>
+      </div>
+
+      <div class="w-16 h-px bg-trail-red dark:bg-amber mx-auto mb-16"></div>
+
+      <!-- Story -->
+      <div class="prose max-w-2xl mx-auto font-body text-ink dark:text-snow">
+        <h2 class="font-title text-3xl md:text-4xl text-center mb-8">Chroniques des marches sauvages</h2>
+
+        <p>
+          YAHOKI est né d'une soif d'aventure et de nature. Trois kanji japonais qui résument
+          tout le projet en trois syllabes : <strong>野</strong> (ya, le sauvage),
+          <strong>歩</strong> (ho, la marche), <strong>記</strong> (ki, la chronique).
+        </p>
+
+        <p>
+          C'est un carnet de bord. Celui d'une famille qui marche, bivouaque, et documente ses
+          aventures sur les sentiers de France et d'Europe. Pas de performance, pas de records —
+          juste le plaisir de mettre un pied devant l'autre et de raconter ce qu'on voit.
+        </p>
+
+        <h2 class="font-title text-2xl md:text-3xl text-center mt-16 mb-8">L'objectif : l'Hexatrek</h2>
+
+        <p>
+          L'Hexatrek, c'est 3 034 kilomètres à travers la France, des Vosges aux Pyrénées en passant
+          par les Alpes et le Massif Central. Notre objectif à long terme : le parcourir en famille,
+          dans une dizaine d'années.
+        </p>
+
+        <p>
+          D'ici là, chaque sortie est une préparation. Le Morvan pour la solitude, Fontainebleau
+          pour le technique, Compostelle pour l'endurance, la Suisse pour l'altitude. Étape par étape,
+          carnet après carnet, on se prépare.
+        </p>
+
+        <h2 class="font-title text-2xl md:text-3xl text-center mt-16 mb-8">Qui sommes-nous</h2>
+
+        <p>
+          Julien Syx, randonneur, père de famille, et auteur de ces chroniques. Accompagné de
+          sa famille pour les aventures collectives, et seul pour les sorties en solitaire. Le tout
+          documenté ici et sur
+          <a href="https://www.youtube.com/@yahokirando" target="_blank" rel="noopener noreferrer">
+            YouTube (@yahokirando)
+          </a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

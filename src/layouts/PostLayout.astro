@@ -1,0 +1,125 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import StatsBar from '../components/StatsBar.astro';
+import GpxDownload from '../components/GpxDownload.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  region: string;
+  country: string;
+  distance?: number;
+  elevation?: number;
+  duration?: string;
+  heroImage?: string;
+  gpxFile?: string;
+  garminLink?: string;
+  youtubeId?: string;
+}
+
+const {
+  title,
+  description,
+  pubDate,
+  region,
+  country,
+  distance,
+  elevation,
+  duration,
+  heroImage,
+  gpxFile,
+  garminLink,
+  youtubeId,
+} = Astro.props;
+
+const formattedDate = pubDate.toLocaleDateString('fr-FR', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={`${title} — YAHOKI`} description={description}>
+  <article class="pb-16">
+    <!-- Hero Image -->
+    {heroImage && (
+      <div class="relative w-full h-[40vh] md:h-[50vh] overflow-hidden">
+        <img
+          src={heroImage}
+          alt={title}
+          class="w-full h-full object-cover"
+        />
+        <div class="scrim-bottom absolute inset-0 flex items-end">
+          <div class="hidden dark:block p-6 md:p-12 max-w-5xl mx-auto w-full">
+            <h1 class="font-title text-3xl md:text-5xl text-snow leading-tight">{title}</h1>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <div class="max-w-3xl mx-auto px-6">
+      <!-- Title (light mode / no hero) -->
+      <div class={heroImage ? 'dark:hidden' : ''}>
+        <h1 class="font-title text-3xl md:text-5xl text-ink dark:text-snow mt-10 mb-4 leading-tight">
+          {title}
+        </h1>
+      </div>
+
+      <!-- Date & Region -->
+      <div class="flex items-center gap-3 text-sm text-pencil dark:text-mist mt-4 mb-6 font-body">
+        <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+        <span>&middot;</span>
+        <span>{region}, {country === 'suisse' ? 'Suisse' : 'France'}</span>
+      </div>
+
+      <!-- Stats -->
+      {(distance || elevation || duration) && (
+        <StatsBar distance={distance} elevation={elevation} duration={duration} />
+      )}
+
+      <!-- Article Content -->
+      <div class="prose mt-10 font-body text-ink dark:text-snow text-base md:text-lg">
+        <slot />
+      </div>
+
+      <!-- GPX Download -->
+      {gpxFile && (
+        <div class="mt-10">
+          <GpxDownload file={gpxFile} region={region} />
+        </div>
+      )}
+
+      <!-- Garmin Link -->
+      {garminLink && (
+        <div class="mt-6">
+          <a
+            href={garminLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-parchment dark:bg-surface border border-pencil/20 dark:border-border-dark text-sm font-body no-underline text-ink dark:text-snow hover:border-trail-red dark:hover:border-amber transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            Voir sur Garmin Connect
+          </a>
+        </div>
+      )}
+
+      <!-- YouTube Embed -->
+      {youtubeId && (
+        <div class="mt-10">
+          <div class="aspect-video rounded-xl overflow-hidden border border-pencil/10 dark:border-border-dark">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+              title={title}
+              class="w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      )}
+    </div>
+  </article>
+</BaseLayout>

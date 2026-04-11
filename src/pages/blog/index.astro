@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+  title="Carnets — YAHOKI 野歩記"
+  description="Tous les carnets de randonnée et d'aventure de YAHOKI."
+>
+  <section class="max-w-5xl mx-auto px-6 py-16">
+    <div class="mb-12">
+      <h1 class="font-title text-4xl md:text-5xl text-ink dark:text-snow mb-4">Carnets</h1>
+      <p class="font-body text-pencil dark:text-mist max-w-xl">
+        Tous les récits de nos randonnées et aventures en pleine nature.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      {posts.map((post) => (
+        <PostCard
+          title={post.data.title}
+          description={post.data.description}
+          pubDate={post.data.pubDate}
+          region={post.data.region}
+          country={post.data.country}
+          distance={post.data.distance}
+          elevation={post.data.elevation}
+          slug={post.id}
+          heroImage={post.data.heroImage}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
