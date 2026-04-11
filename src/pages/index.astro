@@ -52,9 +52,13 @@ const otherPosts = posts.slice(1);
       <a href={`/blog/${latestPost.id}`} class="block no-underline group">
         <article class="post-card relative bg-cream dark:bg-surface rounded-xl overflow-hidden border border-pencil/10 dark:border-border-dark transition-all duration-300 hover:shadow-xl dark:hover:shadow-amber/5 md:grid md:grid-cols-2 md:gap-0">
           <div class="h-64 md:h-80 overflow-hidden relative">
-            <div class="w-full h-full bg-parchment dark:bg-surface flex items-center justify-center">
-              <span class="kanji-logo text-6xl text-pencil/20 dark:text-mist/10">野</span>
-            </div>
+            {latestPost.data.heroImage ? (
+              <img src={latestPost.data.heroImage} alt={latestPost.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            ) : (
+              <div class="w-full h-full bg-parchment dark:bg-surface flex items-center justify-center">
+                <span class="kanji-logo text-6xl text-pencil/20 dark:text-mist/10">野</span>
+              </div>
+            )}
           </div>
           <div class="p-6 md:p-10 flex flex-col justify-center">
             <div class="flex items-center gap-2 mb-3">
