@@ -1,5 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const hexatrekSections = [
+  { num: 1, name: 'Grand Est', region: 'Vosges & Jura', km: 670, elev: '21 200', days: '20-35', color: 'bg-lichen dark:bg-stone' },
+  { num: 2, name: 'Alpes Nord', region: 'Savoie & Haute-Savoie', km: 382, elev: '22 500', days: '15-30', color: 'bg-indigo dark:bg-stone' },
+  { num: 3, name: 'Hautes Alpes', region: 'Écrins & Mercantour', km: 497, elev: '26 800', days: '20-35', color: 'bg-trail-red dark:bg-amber' },
+  { num: 4, name: 'Gorges & Causses', region: 'Massif Central', km: 514, elev: '14 300', days: '15-25', color: 'bg-pencil dark:bg-mist' },
+  { num: 5, name: 'Pyrénées Est', region: 'Ariège & Catalanes', km: 532, elev: '30 600', days: '25-35', color: 'bg-trail-red dark:bg-sunrise' },
+  { num: 6, name: 'Pyrénées Ouest', region: 'Béarn & Pays Basque', km: 437, elev: '22 600', days: '20-30', color: 'bg-indigo dark:bg-amber' },
+];
+
+const totalKm = hexatrekSections.reduce((sum, s) => sum + s.km, 0);
 ---
 
 <BaseLayout
@@ -9,7 +20,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <!-- Kanji Section -->
   <section class="py-20 md:py-32">
     <div class="max-w-4xl mx-auto px-6">
-      <!-- The three kanji -->
       <div class="grid grid-cols-3 gap-8 md:gap-16 mb-20">
         <div class="text-center">
           <span class="kanji-logo text-6xl md:text-8xl lg:text-9xl text-ink dark:text-snow block mb-4">野</span>
@@ -45,22 +55,139 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           aventures sur les sentiers de France et d'Europe. Pas de performance, pas de records —
           juste le plaisir de mettre un pied devant l'autre et de raconter ce qu'on voit.
         </p>
+      </div>
+    </div>
+  </section>
 
-        <h2 class="font-title text-2xl md:text-3xl text-center mt-16 mb-8">L'objectif : l'Hexatrek</h2>
+  <!-- Hexatrek Section -->
+  <section class="py-20 md:py-28 bg-parchment/50 dark:bg-surface/50 border-y border-pencil/10 dark:border-border-dark">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="font-title text-3xl md:text-5xl text-ink dark:text-snow text-center mb-4">L'objectif : l'Hexatrek</h2>
+      <p class="font-body text-center text-pencil dark:text-mist max-w-2xl mx-auto mb-16">
+        La plus grande randonnée de France. De Wissembourg à Hendaye, à travers 5 massifs montagneux.
+        Notre projet à long terme : le parcourir en famille.
+      </p>
 
-        <p>
-          L'Hexatrek, c'est 3 034 kilomètres à travers la France, des Vosges aux Pyrénées en passant
-          par les Alpes et le Massif Central. Notre objectif à long terme : le parcourir en famille,
-          dans une dizaine d'années.
+      <!-- Big numbers -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+        <div class="text-center p-6 rounded-xl bg-cream dark:bg-void border border-pencil/10 dark:border-border-dark">
+          <span class="font-mono text-3xl md:text-4xl font-bold text-trail-red dark:text-amber block">3 034</span>
+          <span class="font-body text-sm text-pencil dark:text-mist mt-1 block">kilomètres</span>
+        </div>
+        <div class="text-center p-6 rounded-xl bg-cream dark:bg-void border border-pencil/10 dark:border-border-dark">
+          <span class="font-mono text-3xl md:text-4xl font-bold text-trail-red dark:text-amber block">138 000</span>
+          <span class="font-body text-sm text-pencil dark:text-mist mt-1 block">mètres D+</span>
+        </div>
+        <div class="text-center p-6 rounded-xl bg-cream dark:bg-void border border-pencil/10 dark:border-border-dark">
+          <span class="font-mono text-3xl md:text-4xl font-bold text-trail-red dark:text-amber block">136</span>
+          <span class="font-body text-sm text-pencil dark:text-mist mt-1 block">étapes</span>
+        </div>
+        <div class="text-center p-6 rounded-xl bg-cream dark:bg-void border border-pencil/10 dark:border-border-dark">
+          <span class="font-mono text-3xl md:text-4xl font-bold text-trail-red dark:text-amber block">5</span>
+          <span class="font-body text-sm text-pencil dark:text-mist mt-1 block">massifs</span>
+        </div>
+      </div>
+
+      <!-- Route visualization -->
+      <div class="mb-12">
+        <h3 class="font-title text-xl md:text-2xl text-ink dark:text-snow mb-6 text-center">Le tracé : Wissembourg → Hendaye</h3>
+
+        <!-- Progress bar showing all sections -->
+        <div class="flex h-3 rounded-full overflow-hidden mb-8 border border-pencil/10 dark:border-border-dark">
+          {hexatrekSections.map((section) => (
+            <div
+              class={`${section.color} transition-all duration-300`}
+              style={`width: ${(section.km / totalKm * 100).toFixed(1)}%`}
+              title={`${section.name}: ${section.km} km`}
+            ></div>
+          ))}
+        </div>
+
+        <!-- Section cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {hexatrekSections.map((section) => (
+            <div class="p-5 rounded-xl bg-cream dark:bg-void border border-pencil/10 dark:border-border-dark">
+              <div class="flex items-center gap-3 mb-3">
+                <span class={`w-8 h-8 rounded-lg ${section.color} flex items-center justify-center text-cream dark:text-void text-sm font-bold font-mono`}>
+                  {section.num}
+                </span>
+                <div>
+                  <span class="font-title text-base text-ink dark:text-snow block leading-tight">{section.name}</span>
+                  <span class="font-body text-xs text-pencil dark:text-mist">{section.region}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 text-xs font-mono text-pencil dark:text-mist">
+                <span>{section.km} km</span>
+                <span>+{section.elev}m</span>
+                <span>{section.days} jours</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Massifs list -->
+      <div class="max-w-2xl mx-auto mt-12">
+        <h3 class="font-title text-xl md:text-2xl text-ink dark:text-snow mb-6 text-center">5 massifs traversés</h3>
+        <div class="flex flex-wrap justify-center gap-3">
+          {['Vosges', 'Jura', 'Alpes', 'Massif Central', 'Pyrénées'].map((massif) => (
+            <span class="px-4 py-2 rounded-full bg-cream dark:bg-void border border-pencil/20 dark:border-border-dark font-body text-sm text-ink dark:text-snow">
+              {massif}
+            </span>
+          ))}
+        </div>
+        <p class="font-body text-sm text-pencil dark:text-mist text-center mt-6">
+          47 sentiers GR reliés à travers 14 parcs naturels.
+          L'équivalent de 15 ascensions de l'Everest en dénivelé cumulé.
         </p>
+      </div>
 
-        <p>
-          D'ici là, chaque sortie est une préparation. Le Morvan pour la solitude, Fontainebleau
-          pour le technique, Compostelle pour l'endurance, la Suisse pour l'altitude. Étape par étape,
-          carnet après carnet, on se prépare.
+      <!-- Our preparation -->
+      <div class="max-w-2xl mx-auto mt-16 p-8 rounded-2xl bg-cream dark:bg-void border border-pencil/10 dark:border-border-dark">
+        <h3 class="font-title text-xl md:text-2xl text-ink dark:text-snow mb-4 text-center">Notre préparation</h3>
+        <p class="font-body text-ink dark:text-snow text-center mb-6">
+          On ne part pas sur 3 000 km sans s'y préparer. Chaque sortie est un entraînement,
+          chaque carnet une leçon. Voici où on en est :
         </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-body">
+          <div class="flex items-start gap-3 p-3 rounded-lg bg-parchment/50 dark:bg-surface/50">
+            <span class="text-lichen dark:text-amber font-bold mt-0.5">&#10003;</span>
+            <div>
+              <span class="text-ink dark:text-snow font-semibold block">Morvan</span>
+              <span class="text-pencil dark:text-mist">Solo, bivouac, autonomie</span>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-lg bg-parchment/50 dark:bg-surface/50">
+            <span class="text-lichen dark:text-amber font-bold mt-0.5">&#10003;</span>
+            <div>
+              <span class="text-ink dark:text-snow font-semibold block">Fontainebleau</span>
+              <span class="text-pencil dark:text-mist">Technique, terrain rocheux</span>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-lg bg-parchment/50 dark:bg-surface/50">
+            <span class="text-lichen dark:text-amber font-bold mt-0.5">&#10003;</span>
+            <div>
+              <span class="text-ink dark:text-snow font-semibold block">Compostelle (GR65)</span>
+              <span class="text-pencil dark:text-mist">Endurance, 209 km en famille</span>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-lg bg-parchment/50 dark:bg-surface/50">
+            <span class="text-lichen dark:text-amber font-bold mt-0.5">&#10003;</span>
+            <div>
+              <span class="text-ink dark:text-snow font-semibold block">Suisse & Haute-Savoie</span>
+              <span class="text-pencil dark:text-mist">Altitude, conditions hivernales</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <h2 class="font-title text-2xl md:text-3xl text-center mt-16 mb-8">Qui sommes-nous</h2>
+  <!-- About Section -->
+  <section class="py-20 md:py-28">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="prose max-w-2xl mx-auto font-body text-ink dark:text-snow">
+        <h2 class="font-title text-2xl md:text-3xl text-center mb-8">Qui sommes-nous</h2>
 
         <p>
           Julien Syx, randonneur, père de famille, et auteur de ces chroniques. Accompagné de
@@ -69,6 +196,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <a href="https://www.youtube.com/@yahokirando" target="_blank" rel="noopener noreferrer">
             YouTube (@yahokirando)
           </a>.
+        </p>
+
+        <p>
+          L'Hexatrek, c'est un horizon. Compostelle, c'est le chemin qu'on trace en attendant.
+          Et YAHOKI, c'est le carnet où tout ça s'écrit.
         </p>
       </div>
     </div>
