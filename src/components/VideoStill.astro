@@ -1,0 +1,28 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  video: string;
+  /** Moment de la vidéo, en secondes */
+  t: number;
+}
+
+const { src, alt, video, t } = Astro.props;
+const time = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+---
+
+<figure class="my-8">
+  <a
+    href={`https://www.youtube.com/watch?v=${video}&t=${t}s`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`${alt} (voir ce moment dans la vidéo, à ${time})`}
+    class="relative block"
+  >
+    <img src={src} alt={alt} width="1360" height="765" loading="lazy" class="m-0! block" />
+    <span class="absolute bottom-3 right-3 px-2 py-1 rounded bg-void/75 text-snow font-mono text-xs">
+      &#9654; {time}
+    </span>
+  </a>
+  <figcaption class="mt-2 text-sm text-center text-pencil dark:text-mist"><slot /></figcaption>
+</figure>
