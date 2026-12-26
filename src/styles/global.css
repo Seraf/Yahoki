@@ -258,6 +258,19 @@ body::before {
   color: var(--color-mist);
 }
 
+.prose table {
+  width: 100%;
+  margin: 1.5rem 0;
+  font-size: 0.95em;
+}
+
+.prose th,
+.prose td {
+  padding: 0.4rem 0.75rem 0.4rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
 /* === VIEW TRANSITIONS === */
 ::view-transition-old(root),
 ::view-transition-new(root) {
